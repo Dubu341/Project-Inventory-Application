@@ -8,10 +8,33 @@
   <body>
     <form action="/search" method="get">
         <label>
-            <span>Find</span>
-            <input type="text" name="search" id="search" required>
-            <button type="submit">search</button>
-        </label>
+            <span>Name</span>
+            <input type="text" name="search" id="search" >
+        </label>           
+        <label >
+        <span>Developer</span>
+        <select name="dev" id="dev">
+            <option value="none" selected>none</option>
+            <% if(locals.developers){ %> 
+                <% developers.forEach(developer => {%>
+                    <option value="<%= developer.name %>" ><%= developer.name %></option>
+               <% }); %>                                                
+                <% } %>
+        </select>
+    </label>
+    <label >
+        <span>Genre</span>
+         <select name="genre" id="genre" >
+            <option value="none" selected>none</option>
+            <% if(locals.genres){ %> 
+                <% genres.forEach(genre => {%>
+                    <option value="<%= genre.name %>" ><%= genre.name %></option>
+               <% }); %>                                                
+                <% } %>
+        </select>
+    </label>
+        <button type="submit">search</button>
+
     </form>
     <table>
       <tr>

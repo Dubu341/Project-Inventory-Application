@@ -3,6 +3,6 @@ const indexRouter = Router();
 const gamesControllers = require("../controllers/gamesControllers");
 
 indexRouter.get("/", gamesControllers.getGames);
-indexRouter.get("/search", gamesControllers.findGame);
+indexRouter.get("/search", gamesControllers.search);
 
 module.exports = indexRouter;

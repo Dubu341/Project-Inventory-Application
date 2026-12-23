@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>homepage</title>
+  </head>
+  <body>
+    <table>
+      <tr>
+        <th>Game</th>
+        <th>Devoloper</th>
+        <th>Genre</th>
+      </tr>
+      <% if (locals.rows) { %>
+        <% rows.forEach(row => {%>
+            <tr>
+                <td><%= row.game %></td>
+                <td><%= row.developers %></td>
+                <td><%= row.genres %></td>
+            </tr>
+      <% }); %> 
+    <% } %>
+    </table>
+  </body>
+</html>

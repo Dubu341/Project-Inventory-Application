@@ -6,4 +6,15 @@ async function getGames(req, res) {
     rows: games,
   });
 }
-module.exports = { getGames };
+
+async function findGame(req, res) {
+  const { search } = req.query;
+  console.log(search);
+
+  const games = await db.findGame(search);
+  res.render("search", {
+    rows: games,
+  });
+}
+
+module.exports = { getGames, findGame };

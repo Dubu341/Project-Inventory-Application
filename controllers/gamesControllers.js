@@ -1,7 +1,7 @@
 const db = require("../db/queries");
 
 async function getGames(req, res) {
-  const games = await db.getTable();
+  const games = await db.searchGames(req.query);
   const devs = await db.getDevs();
   const genres = await db.getGenres();
   console.log(devs);
@@ -19,5 +19,16 @@ async function search(req, res) {
     rows: games,
   });
 }
+async function addPage(req, res) {
+  const devs = await db.getDevs();
+  const genres = await db.getGenres();
+  res.render("add", { developers: devs, genres: genres });
+}
 
-module.exports = { getGames, search };
+async function addGame(req, res) {
+  const { name, developers, genres } = req.body;
+  await db.addGame(name, [].concat(developers || []), [].concat(genres || []));
+  res.redirect("/");
+}
+
+module.exports = { getGames, search, addGame, addPage };

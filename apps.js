@@ -5,6 +5,11 @@ const path = require("node:path");
 const indexRouter = require("./routes/indexRouter");
 // const assetsPath = path.join(__dirname, "public");
 
+app.use(express.static(path.join(__dirname, "public")));
+app.use(
+  "/tom-select",
+  express.static(path.join(__dirname, "node_modules/tom-select/dist")),
+);
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true }));

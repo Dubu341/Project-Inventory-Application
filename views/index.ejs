@@ -17,7 +17,7 @@
             <option value="none" selected>none</option>
             <% if(locals.developers){ %> 
                 <% developers.forEach(developer => {%>
-                    <option value="<%= developer.name %>" ><%= developer.name %></option>
+                    <option value="<%= developer.id %>" ><%= developer.name %></option>
                <% }); %>                                                
                 <% } %>
         </select>
@@ -28,7 +28,7 @@
             <option value="none" selected>none</option>
             <% if(locals.genres){ %> 
                 <% genres.forEach(genre => {%>
-                    <option value="<%= genre.name %>" ><%= genre.name %></option>
+                    <option value="<%= genre.id %>" ><%= genre.name %></option>
                <% }); %>                                                
                 <% } %>
         </select>

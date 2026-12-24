@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add</title>
+    <link href="/tom-select/css/tom-select.css" rel="stylesheet">
+    <script src="/tom-select/js/tom-select.complete.min.js" defer></script>
+    <script src="/tagInput.js" defer></script>
+</head>
+<body>
+        <form action="/add" method="post">
+        <label>
+            <span>Name</span>
+            <input type="text" name="name" id="name" required >
+        </label>           
+        <label >
+        <span>Developers</span>
+        <select name="developers" id="developers" multiple required>
+            <% if(locals.developers){ %> 
+                <% developers.forEach(developer => {%>
+                    <option value="<%= developer.name %>" ><%= developer.name %></option>
+               <% }); %>                                                
+                <% } %>
+        </select>
+    </label>
+    <label >
+        <span>Genres</span>
+         <select name="genres" id="genres" multiple required>
+            <% if(locals.genres){ %> 
+                <% genres.forEach(genre => {%>
+                    <option value="<%= genre.name %>" ><%= genre.name %></option>
+               <% }); %>                                                
+                <% } %>
+        </select>
+    </label>
+        <button type="submit">Add game</button>
+
+    </form>
+</body>
+</html>

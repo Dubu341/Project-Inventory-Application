@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete</title>
+</head>
+<body>
+  <%- include("partials/errors.ejs") %>
+  
+  <form action="/delete/game" method="post">
+    <label for="gameId">Game</label>
+    <select name="id" id="gameId" required>
+      <% games.forEach(game => { %>
+        <option value="<%= game.id %>"><%= game.name %></option>
+      <% }); %>
+    </select>
+    <button type="submit">Delete</button>
+  </form>
+
+  <form action="/delete/developer" method="post">
+    <label for="devId">Developer</label>
+    <select name="id" id="devId" required>
+      <% devs.forEach(dev => { %>
+        <option value="<%= dev.id %>"><%= dev.name %></option>
+      <% }); %>
+    </select>
+    <button type="submit">Delete</button>
+  </form>
+
+  <form action="/delete/genre" method="post">
+    <label for="genreId">Genre</label>
+    <select name="id" id="genreId" required>
+      <% genres.forEach(genre => { %>
+        <option value="<%= genre.id %>"><%= genre.name %></option>
+      <% }); %>
+    </select>
+    <button type="submit">Delete</button>
+  </form>
+</body>
+</html>

@@ -7,4 +7,8 @@ indexRouter.get("/search", gamesControllers.search);
 indexRouter.post("/add", gamesControllers.addGame);
 indexRouter.get("/add", gamesControllers.addPage);
 
+indexRouter.get("/update", gamesControllers.chooseGame);
+
+indexRouter.post("/update/:id", gamesControllers.updateGame);
+
 module.exports = indexRouter;

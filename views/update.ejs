@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update game</title>
+  <% if (locals.game) { %>
+    <link href="/tom-select/css/tom-select.css" rel="stylesheet">
+    <script src="/tom-select/js/tom-select.complete.min.js" defer></script>
+    <script src="/tagInput.js" defer></script>
+  <% } %>
+</head>
+<body>
+  <form action="/update" method="get">
+    <select name="id" id="id" required>
+      <% games.forEach(g => { %>
+        <option value="<%= g.id %>" <%= locals.game && g.id == game.id ? "selected" : "" %>><%= g.name %></option>
+      <% }); %>
+    </select>
+    <button type="submit">Choose</button>
+  </form>
+
+  <% if (locals.game) { %>
+<%- include("partials/updateForm.ejs") %>  <% } %>
+</body>
+</html>

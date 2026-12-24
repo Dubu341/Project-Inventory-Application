@@ -1,14 +1,19 @@
 const { Router } = require("express");
 const indexRouter = Router();
 const gamesControllers = require("../controllers/gamesControllers");
+const addGameController = require("../controllers/addGame");
+const updateGameController = require("../controllers/updateGame");
 
 indexRouter.get("/", gamesControllers.getGames);
+
 indexRouter.get("/search", gamesControllers.search);
-indexRouter.post("/add", gamesControllers.addGame);
-indexRouter.get("/add", gamesControllers.addPage);
 
-indexRouter.get("/update", gamesControllers.chooseGame);
+indexRouter.post("/add", addGameController.addGame);
 
-indexRouter.post("/update/:id", gamesControllers.updateGame);
+indexRouter.get("/add", addGameController.addPage);
+
+indexRouter.get("/update", updateGameController.chooseGame);
+
+indexRouter.post("/update/:id", updateGameController.updateGame);
 
 module.exports = indexRouter;

@@ -24,7 +24,7 @@ app.use((err, req, res, next) => {
   console.error(err);
   const status = err.statusCode || 500;
   const message = status === 500 ? "Something went wrong" : err.message;
-  res.status(status).send(message);
+  res.status(status).render("error", { message: message });
 });
 
 const PORT = process.env.PORT || 3000;

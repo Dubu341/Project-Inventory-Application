@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>homepage</title>
+    <title>Search result</title>
   </head>
   <body>
     <table>
@@ -12,15 +12,19 @@
         <th>Devoloper</th>
         <th>Genre</th>
       </tr>
-      <% if (locals.rows) { %>
-        <% rows.forEach(row => {%>
-            <tr>
-                <td><%= row.game %></td>
-                <td><%= row.developers %></td>
-                <td><%= row.genres %></td>
-            </tr>
-      <% }); %> 
-    <% } %>
+      <% if (locals.rows && rows.length > 0) { %>
+  <% rows.forEach(row => { %>
+    <tr>
+      <td><%= row.game %></td>
+      <td><%= row.developers %></td>
+      <td><%= row.genres %></td>
+    </tr>
+  <% }); %>
+<% } else { %>
+  <tr>
+    <td colspan="3">No games found.</td>
+  </tr>
+<% } %>
     </table>
     <a href="/">Go back to home</a>
   </body>

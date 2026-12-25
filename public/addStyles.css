@@ -1,0 +1,38 @@
+body {
+  color: #1f2023;
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 2rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 400px;
+  margin-bottom: 1rem;
+}
+
+input,
+select {
+  padding: 8px;
+  border: 1px solid #c9cbd3;
+  border-radius: 6px;
+  color: #1f2023;
+  min-width: 382px;
+}
+
+button {
+  padding: 8px;
+  border: 1px solid #c9cbd3;
+  border-radius: 6px;
+  color: #1f2023;
+  align-self: flex-end;
+  cursor: pointer;
+}
+a {
+  color: #2b3450;
+  margin-bottom: 10px;
+  font-weight: 600;
+}

@@ -4,15 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>homepage</title>
+    <link rel="stylesheet" href="/styles.css">
+
   </head>
   <body>
     <form action="/search" method="get">
         <label>
-            <span>Name</span>
+            <span>Name:</span>
             <input type="text" name="search" id="search" >
         </label>           
         <label >
-        <span>Developer</span>
+        <span>Developer:</span>
         <select name="dev" id="dev">
             <option value="none" selected>none</option>
             <% if(locals.developers){ %> 
@@ -23,7 +25,7 @@
         </select>
     </label>
     <label >
-        <span>Genre</span>
+        <span>Genre:</span>
          <select name="genre" id="genre" >
             <option value="none" selected>none</option>
             <% if(locals.genres){ %> 
@@ -36,7 +38,11 @@
         <button type="submit">search</button>
 
     </form>
+    <div class="links">
     <a href="/add">Add a game</a>
+    <a href="/update">Update a game</a>
+    <a href="/delete">Delete</a>
+    </div>
     <table>
       <tr>
         <th>Game</th>

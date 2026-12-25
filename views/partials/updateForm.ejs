@@ -1,22 +1,23 @@
 <%- include("errors.ejs") %>
 
 <form action="/update/<%= game.id %>" method="post">
-  <label for="name">Name</label>
-  <input type="text" name="name" id="name" value="<%= game.name %>" required>
-
-  <label for="developers">Developers</label>
+  <label for="name">
+   <span>Name</span>
+   <input type="text" name="name" id="name" value="<%= game.name %>" required>
+  </label>
+  <label for="developers"><span>Developers</span>
   <select name="developers" id="developers" multiple required>
     <% new Set([...developers.map(d => d.name), ...game.developers]).forEach(option => { %>
       <option value="<%= option %>" <%= game.developers.includes(option) ? "selected" : "" %>><%= option %></option>
     <% }); %>
   </select>
-
-  <label for="genres">Genres</label>
+  </label>
+  <label for="genres"><span>Genres</span>
   <select name="genres" id="genres" multiple required>
     <% new Set([...genres.map(g => g.name), ...game.genres]).forEach(option => { %>
       <option value="<%= option %>" <%= game.genres.includes(option) ? "selected" : "" %>><%= option %></option>
     <% }); %>
   </select>
-
+  </label>
   <button type="submit">Save</button>
 </form>

@@ -3,8 +3,9 @@ const app = express();
 const path = require("node:path");
 const errors = require("./errors/notFoundPage");
 const indexRouter = require("./routes/indexRouter");
-// const assetsPath = path.join(__dirname, "public");
+const assetsPath = path.join(__dirname, "public");
 
+app.use(express.static(assetsPath));
 app.use(express.static(path.join(__dirname, "public")));
 app.use(
   "/tom-select",

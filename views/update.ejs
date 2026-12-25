@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Update game</title>
+  <link rel="stylesheet" href="/addStyles.css">
+
   <% if (locals.game) { %>
     <link href="/tom-select/css/tom-select.css" rel="stylesheet">
     <script src="/tom-select/js/tom-select.complete.min.js" defer></script>
@@ -22,5 +24,9 @@
 
   <% if (locals.game) { %>
 <%- include("partials/updateForm.ejs") %>  <% } %>
+
+<div class="links">
+  <a href="/">Go back to home</a>
+</div>
 </body>
 </html>

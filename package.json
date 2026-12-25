@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "start": "node app.js"
+    "start": "node apps.js"
   },
   "dependencies": {
     "ejs": "^7.0.2",
